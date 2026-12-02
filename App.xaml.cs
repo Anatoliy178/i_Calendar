@@ -1,18 +1,14 @@
-﻿namespace i_Calendar;
-
-public partial class App : Application
+﻿namespace i_Calendar
 {
-    private readonly Views.TasksPage _tasksPage;
-
-    public App(Views.TasksPage tasksPage)
+    public partial class App : Application
     {
-        InitializeComponent();
-        _tasksPage = tasksPage;
-    }
+        public App()
+        {
+            InitializeComponent();
+        }
 
-    protected override Window CreateWindow(IActivationState? activationState)
-    {
-        return new Window(new AppShell());
+        protected override Window CreateWindow(IActivationState? activationState) =>
+            new Window(new AppShell());
 
     }
 }

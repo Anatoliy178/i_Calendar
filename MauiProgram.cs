@@ -1,7 +1,9 @@
 ﻿using i_Calendar.ViewModels;
 using i_Calendar.Views;
 using Microsoft.Extensions.Logging;
+using TasksSync.Core.CalDav;
 using TasksSync.Core.Storage;
+using TasksSync.Core.Sync;
 using Path = System.IO.Path;
 
 namespace i_Calendar
@@ -28,13 +30,17 @@ namespace i_Calendar
                 new SQLiteDatabase(
                     Path.Combine(FileSystem.AppDataDirectory, "tasksync.db3")));
 
-            // ViewModel и первый экран
-            builder.Services.AddSingleton<ViewModels.TasksViewModel>();
-            builder.Services.AddTransient<Views.TasksPage>();
-
+            // Задачи: ViewModel как singleton — она держит общий список и статус синхронизации
+            builder.Services.AddSingleton<TasksViewModel>();
             builder.Services.AddTransient<TasksPage>();
-            builder.Services.AddTransient<TasksViewModel>();
 
+            // CalDAV и синхронизация
+            builder.Services.AddSingleton<ICalendarProvider, CalDavProvider>();
+            builder.Services.AddSingleton<SyncEngine>();
+
+            // Аккаунт: экран настроек синхронизации
+            builder.Services.AddTransient<AccountViewModel>();
+            builder.Services.AddTransient<AccountPage>();
 
             return builder.Build();
         }
