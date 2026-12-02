@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="i_Calendar.Views.TasksPage"
+             Title="Задачи">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16">
+
+        <Label Grid.Row="0" Text="Мои задачи"
+               FontSize="24" FontAttributes="Bold" Margin="0,0,0,12"/>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Tasks}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="0,8" ColumnDefinitions="Auto,*">
+                        <CheckBox Grid.Column="0" IsChecked="{Binding IsDone}"/>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="{Binding Title}" FontSize="16"/>
+                            <Label Text="{Binding DueUtc, StringFormat='До: {0:dd.MM HH:mm}'}"
+                                   FontSize="13" TextColor="Gray"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="Добавить задачу"
+                Command="{Binding AddTaskCommand}"/>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="../TasksSync.Core/TasksSync.Core.csproj" />
+  <Project Path="../TasksSync.Tests/TasksSync.Tests.csproj" />
+  <Project Path="i_Calendar.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>
