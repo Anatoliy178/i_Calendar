@@ -5,6 +5,8 @@
              x:Class="i_Calendar.App">
     <Application.Resources>
         <ResourceDictionary>
+            <local:DueToLocalConverter x:Key="DueToLocal" />
+            <local:InverseBoolConverter x:Key="InverseBool" />
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />

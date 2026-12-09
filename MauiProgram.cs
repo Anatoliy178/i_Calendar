@@ -1,8 +1,15 @@
-﻿using i_Calendar.ViewModels;
+﻿using i_Calendar.Services;
+using i_Calendar.ViewModels;
 using i_Calendar.Views;
 using Microsoft.Extensions.Logging;
+<<<<<<< Updated upstream
+=======
+using TasksSync.Core.CalDav;
+using TasksSync.Core.Models;
+>>>>>>> Stashed changes
 using TasksSync.Core.Storage;
 using Path = System.IO.Path;
+
 
 namespace i_Calendar
 {
@@ -35,8 +42,44 @@ namespace i_Calendar
             builder.Services.AddTransient<TasksPage>();
             builder.Services.AddTransient<TasksViewModel>();
 
+<<<<<<< Updated upstream
+=======
+            // CalDAV и синхронизация
+            builder.Services.AddSingleton<ICalendarProvider, CalDavProvider>();
+            builder.Services.AddSingleton<SyncEngine>();
+            builder.Services.AddSingleton<SyncCoordinator>(sp =>
+                new SyncCoordinator(
+                    sp.GetRequiredService<SyncEngine>(),
+                    BuildAccountAsync));
+
+            // Аккаунт: экран настроек синхронизации
+            builder.Services.AddTransient<AccountViewModel>();
+            builder.Services.AddTransient<AccountPage>();
+>>>>>>> Stashed changes
+
+            // Звуковое напоминание при сроке исполнения задачи
+            builder.Services.AddSingleton<ReminderService>();
+            builder.Services.AddSingleton<SoundService>();
 
             return builder.Build();
+        }
+
+        // Сборка аккаунта: сохранённый сервер/логин + пароль из SecureStorage
+        public static async Task<Account?> BuildAccountAsync()
+        {
+            var db = App.Services.GetRequiredService<IDatabase>();
+            var saved = db.GetAccounts().FirstOrDefault();
+            if (saved is null) return null;
+
+            var password = await SecureStorage.GetAsync(Secrets.PasswordKey) ?? "";
+            if (string.IsNullOrEmpty(password)) return null;
+
+            return new Account
+            {
+                ServerUrl = saved.ServerUrl,
+                Username = saved.Username,
+                PasswordOrEmpty = password
+            };
         }
     }
 }
