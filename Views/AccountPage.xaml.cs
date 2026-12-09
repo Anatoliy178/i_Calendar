@@ -1,10 +1,23 @@
-﻿namespace i_Calendar.Views;
+﻿using i_Calendar.ViewModels;
 
-public partial class AccountPage : ContentPage
+namespace i_Calendar.Views
 {
-    public AccountPage(ViewModels.AccountViewModel vm)
+    public partial class AccountPage : ContentPage
     {
-        InitializeComponent();
-        BindingContext = vm;
+        public AccountPage(ViewModels.AccountViewModel vm)
+        {
+            InitializeComponent();
+            BindingContext = vm;
+        }
+
+            protected override async void OnAppearing()
+            {
+                base.OnAppearing();
+
+                if (BindingContext is AccountViewModel vm)
+                    await vm.LoadCommand.ExecuteAsync(null);
+            }
+
     }
 }
+
