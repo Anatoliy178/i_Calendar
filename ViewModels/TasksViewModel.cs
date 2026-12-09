@@ -30,7 +30,7 @@ public partial class TasksViewModel : ObservableObject
             Title = "Новая задача",
             DueUtc = DateTime.UtcNow.AddHours(1)
         };
-        task.Status = SyncStatus.LocalNew;
+        task.Status = SyncStatus.LocalChanged;
         _db.SaveTask(task);
         Load();
     }
