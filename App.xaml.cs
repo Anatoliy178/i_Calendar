@@ -1,21 +1,4 @@
-<<<<<<< Updated upstream
-﻿namespace i_Calendar;
-
-public partial class App : Application
-{
-    private readonly Views.TasksPage _tasksPage;
-
-    public App(Views.TasksPage tasksPage)
-    {
-        InitializeComponent();
-        _tasksPage = tasksPage;
-    }
-
-    protected override Window CreateWindow(IActivationState? activationState)
-    {
-        return new Window(new AppShell());
-=======
-﻿using TasksSync.Core.Models;
+using TasksSync.Core.Models;
 using TasksSync.Core.Sync;
 using TasksSync.Core.Storage;
 
@@ -41,7 +24,6 @@ namespace i_Calendar
 
         protected override Window CreateWindow(IActivationState? activationState) =>
             new Window(new AppShell());
->>>>>>> Stashed changes
 
         //protected override void OnStart()
         //{
@@ -70,9 +52,9 @@ namespace i_Calendar
             }
             catch { /* закрытие важнее синка */ }
         }
-    
 
-    protected override void OnStart()
+
+        protected override void OnStart()
         {
             System.Diagnostics.Debug.WriteLine("APP: OnStart, запускаю напоминания");
             _ = _reminders.StartAsync();

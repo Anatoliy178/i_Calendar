@@ -2,12 +2,10 @@
 using i_Calendar.ViewModels;
 using i_Calendar.Views;
 using Microsoft.Extensions.Logging;
-<<<<<<< Updated upstream
-=======
 using TasksSync.Core.CalDav;
 using TasksSync.Core.Models;
->>>>>>> Stashed changes
 using TasksSync.Core.Storage;
+using TasksSync.Core.Sync;
 using Path = System.IO.Path;
 
 
@@ -42,8 +40,6 @@ namespace i_Calendar
             builder.Services.AddTransient<TasksPage>();
             builder.Services.AddTransient<TasksViewModel>();
 
-<<<<<<< Updated upstream
-=======
             // CalDAV и синхронизация
             builder.Services.AddSingleton<ICalendarProvider, CalDavProvider>();
             builder.Services.AddSingleton<SyncEngine>();
@@ -55,7 +51,6 @@ namespace i_Calendar
             // Аккаунт: экран настроек синхронизации
             builder.Services.AddTransient<AccountViewModel>();
             builder.Services.AddTransient<AccountPage>();
->>>>>>> Stashed changes
 
             // Звуковое напоминание при сроке исполнения задачи
             builder.Services.AddSingleton<ReminderService>();
@@ -83,3 +78,4 @@ namespace i_Calendar
         }
     }
 }
+

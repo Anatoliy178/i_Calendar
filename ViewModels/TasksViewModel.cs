@@ -57,14 +57,6 @@ public partial class TasksViewModel : ObservableObject
 
         foreach (var t in _db.GetAllTasks().Where(t => !t.IsDone && t.Status != SyncStatus.LocalDeleted))
         {
-<<<<<<< Updated upstream
-            Title = "Новая задача",
-            DueUtc = DateTime.UtcNow.AddHours(1)
-        };
-        task.Status = SyncStatus.LocalChanged;
-        _db.SaveTask(task);
-        Load();
-=======
             if (t.DueUtc is null) { NoDue.Add(t); continue; }
 
             var due = t.DueUtc.Value.ToLocalTime();
@@ -78,7 +70,6 @@ public partial class TasksViewModel : ObservableObject
         OnPropertyChanged(nameof(HasOverdue)); OnPropertyChanged(nameof(HasToday));
         OnPropertyChanged(nameof(HasThisWeek)); OnPropertyChanged(nameof(HasLater));
         OnPropertyChanged(nameof(HasNoDue)); OnPropertyChanged(nameof(HasAny));
->>>>>>> Stashed changes
     }
 
     private void OnSyncCompleted(SyncResult? result)
