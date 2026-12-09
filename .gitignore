@@ -9,3 +9,8 @@ obj/
 
 # OS-generated files
 .DS_Store
+
+*.db3
+*.apk
+*.apkg
+ipch/

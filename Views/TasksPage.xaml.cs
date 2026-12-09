@@ -1,11 +1,22 @@
-﻿namespace i_Calendar.Views;
+﻿using i_Calendar.ViewModels;
+
+namespace i_Calendar.Views;
 
 public partial class TasksPage : ContentPage
 {
-    public TasksPage(ViewModels.TasksViewModel vm)
+    private readonly TasksViewModel _vm;
+
+    public TasksPage(TasksViewModel vm)
     {
         InitializeComponent();
-        BindingContext = vm;
-        Appearing += (_, _) => vm.LoadCommand.Execute(null);
+        _vm = vm;
+        BindingContext = _vm;
+    }
+
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        _vm.Load();
     }
 }
+

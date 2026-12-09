@@ -4,15 +4,32 @@
              xmlns:vm="clr-namespace:i_Calendar.ViewModels"
              x:Class="i_Calendar.Views.AccountPage"
              Title="Аккаунт">
+
     <StackLayout Padding="20" Spacing="12">
-        <Entry Placeholder="Название (например, Nextcloud)" Text="{Binding Name}"/>
-        <Entry Placeholder="URL календаря (…/calendars/user/tasks.ics/)"
+        <Entry Placeholder="Название (например, Локальный сервер)"
+               Text="{Binding Name}"/>
+        <Entry Placeholder="URL календаря"
                Text="{Binding ServerUrl}"/>
-        <Entry Placeholder="Логин" Text="{Binding Username}"/>
-        <Entry Placeholder="Пароль" IsPassword="True" Text="{Binding Password}"/>
-        <Button Text="Проверить соединение" Command="{Binding TestCommand}"/>
-        <Button Text="Сохранить" Command="{Binding SaveCommand}"/>
+        <Entry Placeholder="Логин"
+               Text="{Binding Username}"/>
+        <Entry Placeholder="Пароль"
+               IsPassword="True"
+               Text="{Binding Password}"/>
+        <Button Text="Проверить соединение"
+                Command="{Binding TestCommand}"/>
+        <Button Text="Сохранить"
+                Command="{Binding SaveCommand}"/>
         <Label Text="{Binding StatusMessage}" TextColor="Gray"/>
-        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"/>
+        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"/>
+
+        <Label Text="Звук напоминания" FontAttributes="Bold" Margin="0,16,0,4"/>
+        <Picker ItemsSource="{Binding SoundChoices}"
+                SelectedItem="{Binding SelectedSound, Mode=TwoWay}"/>
+        <Button Text="Прослушать"
+                Command="{Binding PlaySoundCommand}"/>
+        <Button Text="Выбрать файл с устройства…"
+                Command="{Binding PickSoundCommand}"/>
     </StackLayout>
+
 </ContentPage>
